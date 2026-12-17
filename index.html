@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANiMExANiME Task Quest</title><style>body{background:#0b0b18;color:#fff;font-family:system-ui;max-width:640px;margin:auto;padding:20px}input,button{padding:12px;font-size:16px;border-radius:8px}button{background:#e33;color:#fff;border:0}li{margin:10px 0}.done{text-decoration:line-through;opacity:.6}</style></head><body><h1>ANiMExANiME Universe TECH</h1><h2>Task Quest Planner — TSGG community</h2><p>Free &amp; private: tasks stay in your browser local storage only.</p><p id="xp">XP: 0</p><input id="t" placeholder="New quest..."><button onclick="add()">Add Quest</button><ul id="list"></ul><script>
+let tasks=JSON.parse(localStorage.getItem('animexTasks')||'[]');
+function save(){localStorage.setItem('animexTasks',JSON.stringify(tasks));render()}
+function add(){let v=document.getElementById('t').value.trim();if(v){tasks.push({v,done:false});document.getElementById('t').value='';save()}}
+function toggle(i){tasks[i].done=!tasks[i].done;save()}
+function render(){let xp=tasks.filter(x=>x.done).length*10;document.getElementById('xp').textContent='XP: '+xp+' | Level '+(1+Math.floor(xp/50));document.getElementById('list').innerHTML=tasks.map((x,i)=>'<li class="'+(x.done?'done':'')+'"><label><input type="checkbox" '+(x.done?'checked':'')+' onchange="toggle('+i+')"> '+x.v.replace(/</g,'&lt;')+'</label></li>').join('')}
+render();</script></body></html>
